@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biorreactor: Innovación en Biotecnología</title>
+    <!-- Carga de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Carga de la fuente Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+            background-color: #f7f7f7; /* Color de fondo base muy claro para el resto de la página */
+        }
+        
+        /* Definición de colores de acento */
+        .color-acento-lila { color: #B88BFF; }
+        .color-acento-azul { color: #00BFFF; }
+
+        /* Estilos para el efecto hover del menú */
+        .nav-link {
+            transition: all 0.3s ease-in-out;
+        }
+        .nav-link:hover {
+            transform: translateY(-2px);
+            color: #B88BFF; /* color lila en hover */
+        }
+        /* Estilo para el modal */
+        .modal {
+            transition: opacity 0.3s ease-in-out;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- 1. Encabezado (Header) -->
+    <header class="bg-white text-gray-800 shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4 flex flex-col md:flex-row justify-between items-center">
+            <!-- CAMBIO AQUÍ: Envuelto en <a> con href="#inicio" y cursor-pointer -->
+            <a href="#inicio" onclick="showSection('inicio')" class="cursor-pointer">
+                <h1 class="text-3xl font-bold color-acento-lila hover:opacity-80 transition-opacity">Biorreactor</h1>
+            </a>
+            <!-- Menú de navegación -->
+            <nav class="mt-4 md:mt-0">
+                <ul class="flex flex-wrap justify-center space-x-4 sm:space-x-6 text-xl">
+                    <li><a href="#inicio" onclick="showSection('inicio')" class="text-gray-700 font-semibold nav-link hover:color-acento-lila">Inicio</a></li>
+                    <li><a href="#historia" onclick="showSection('historia')" class="text-gray-700 font-semibold nav-link hover:color-acento-lila">Historia</a></li>
+                    <li><a href="#aplicaciones" onclick="showSection('aplicaciones')" class="text-gray-700 font-semibold nav-link hover:color-acento-lila">Aplicaciones</a></li>
+                    <li><a href="#parametros" onclick="showSection('parametros')" class="text-gray-700 font-semibold nav-link hover:color-acento-lila">Parámetros</a></li>
+                    <li><a href="#galeria" onclick="showSection('galeria')" class="text-gray-700 font-semibold nav-link hover:color-acento-lila">Galería</a></li>
+                    <li><a href="#conclusion" onclick="showSection('conclusion')" class="text-gray-700 font-semibold nav-link hover:color-acento-lila">Conclusión</a></li>
+                    <li><a href="#recursos" onclick="showSection('recursos')" class="text-gray-700 font-semibold nav-link hover:color-acento-lila">Recursos</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-10">
+        <!-- 2. Sección de Inicio (Portada con imagen de Biorreactor) -->
+        <section id="inicio" class="section-content relative p-8 sm:p-12 rounded-2xl shadow-xl mb-12 text-gray-800 flex items-center justify-center min-h-[70vh]">
+            
+            <!-- IMAGEN DE FONDO CARGADA CON ETIQUETA IMG (FIX PARA PROBLEMAS DE CSP) -->
+            <img src="Proyect.jpg" 
+                 alt="Imagen de fondo de un biorreactor" 
+                 class="absolute inset-0 w-full h-full object-cover rounded-2xl z-0" 
+                 onerror="this.onerror=null; this.src='https://placehold.co/1000x700/7B1FA2/ffffff?text=Imagen+del+Biorreactor';"
+            />
+            
+            <!-- Capa superpuesta PÚRPURA semi-transparente para mejorar el contraste del texto -->
+            <div class="absolute inset-0 bg-[#7B1FA2] opacity-70 rounded-2xl z-10"></div>
+            
+            <div class="relative z-20 w-full text-center text-white">
+                <h2 class="text-5xl md:text-6xl font-extrabold mb-4 drop-shadow-lg">Biorreactor</h2>
+                <p class="text-xl md:text-2xl leading-relaxed mb-6">
+                    La ingeniería que da vida.
+                </p>
+                <p class="text-base leading-relaxed mb-6 max-w-2xl mx-auto">
+                    Breve introducción: Un biorreactor es un aparato o sistema diseñado para mantener un ambiente biológicamente activo, optimizado para el crecimiento de células, bacterias, levaduras o enzimas. Es fundamental en la biotecnología moderna.
+                </p>
+                <button onclick="showSection('historia')" class="bg-white text-gray-900 font-bold py-3 px-8 rounded-full shadow-lg transition-transform hover:scale-105">
+                    Explorar Contenido
+                </button>
+            </div>
+        </section>
+        
+        <!-- 3. Sección de Historia o Contexto -->
+        <section id="historia" class="section-content bg-gray-200 p-8 sm:p-12 rounded-2xl shadow-xl mb-12 hidden text-gray-800">
+            <h2 class="text-3xl font-bold color-acento-lila mb-6 text-center">Historia y Contexto de los Biorreactores</h2>
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+                <div>
+                    <p class="text-lg text-gray-700 leading-relaxed mb-4">
+                        La idea de un biorreactor no es nueva; sus orígenes se remontan al siglo XIX con los primeros intentos de fermentación industrial. Sin embargo, el desarrollo de biorreactores modernos y a gran escala se aceleró durante el siglo XX, impulsado por la necesidad de producir antibióticos como la penicilina durante la Segunda Guerra Mundial.
+                    </p>
+                    <p class="text-lg text-gray-700 leading-relaxed">
+                        Desde entonces, la tecnología ha evolucionado drásticamente. Los diseños iniciales, a menudo simples tanques, han dado paso a sistemas altamente sofisticados que controlan variables como la temperatura, el pH, el oxígeno disuelto y la agitación con gran precisión, permitiendo una producción más eficiente y controlada.
+                    </p>
+                </div>
+                <div>
+                    <!-- Referencia a imagen local: H.png -->
+                    <img src="H.png" alt="Diagrama de la evolución de un biorreactor" class="rounded-xl shadow-lg w-full" onerror="this.onerror=null; this.src='https://placehold.co/600x400/B88BFF/ffffff?text=Evolución+del+Biorreactor';">
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Sección de Aplicaciones o Uso Actual -->
+        <section id="aplicaciones" class="section-content bg-white p-8 sm:p-12 rounded-2xl shadow-xl mb-12 hidden text-gray-800">
+            <h2 class="text-3xl font-bold color-acento-azul mb-6 text-center">Aplicaciones en el Mundo Actual</h2>
+            <p class="text-lg text-gray-700 leading-relaxed mb-8 text-center">
+                Los biorreactores son herramientas indispensables en diversas industrias, impulsando la innovación y la producción de bienes esenciales.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-gray-100 p-6 rounded-xl shadow-md border-t-4 border-[#B88BFF]">
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Industria Farmacéutica</h3>
+                    <p class="text-gray-600">Producción de vacunas, anticuerpos monoclonales y terapias génicas, esenciales para la salud global.</p>
+                </div>
+                <div class="bg-gray-100 p-6 rounded-xl shadow-md border-t-4 border-[#00BFFF]">
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Alimentos y Bebidas</h3>
+                    <p class="text-gray-600">Fermentación de yogur, cerveza, vino y la producción de enzimas para el procesado industrial de alimentos.</p>
+                </div>
+                <div class="bg-gray-100 p-6 rounded-xl shadow-md border-t-4 border-[#B88BFF]">
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Biocombustibles y Bioenergía</h3>
+                    <p class="text-gray-600">Cultivo de algas y microorganismos para la producción de biocombustibles sostenibles.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4.1 Sección de Parámetros (Tabla Interactiva y Análisis IA) -->
+        <section id="parametros" class="section-content bg-gray-200 p-8 sm:p-12 rounded-2xl shadow-xl mb-12 hidden text-gray-800">
+            <h2 class="text-3xl font-bold color-acento-lila mb-6 text-center">Parámetros de Cultivo en Biorreactores</h2>
+            <p class="text-lg text-gray-700 leading-relaxed mb-6">
+                Esta tabla permite llevar un control de la fermentación y es editable. Haz clic en las celdas para registrar los datos.
+            </p>
+            <div class="overflow-x-auto">
+                <table class="min-w-full bg-white rounded-xl shadow-md">
+                    <thead class="bg-gray-700 text-white">
+                        <tr>
+                            <th class="py-3 px-4 text-left">Tiempo (horas)</th>
+                            <th class="py-3 px-4 text-left">Temperatura ($^\circ$C)</th>
+                            <th class="py-3 px-4 text-left">Humedad (%)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="parameters-table-body" class="text-gray-700">
+                        <!-- Filas generadas por JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+            <div class="text-center mt-6 flex justify-center space-x-4">
+                <button onclick="addRow()" class="bg-[#00BFFF] text-white font-bold py-2 px-6 rounded-full shadow-lg transition-transform hover:scale-105">
+                    Agregar Fila
+                </button>
+                <button onclick="analyzeData()" class="bg-[#B88BFF] text-white font-bold py-2 px-6 rounded-full shadow-lg transition-transform hover:scale-105">
+                    ✨ Analizar Tendencia (IA)
+                </button>
+            </div>
+
+            <!-- Contenedor para el resultado del análisis IA -->
+            <div id="analysis-result" class="mt-8">
+                <!-- Aquí se mostrará el análisis generado por Gemini -->
+            </div>
+        </section>
+
+        <!-- Galería (Todas las imágenes locales referenciadas) -->
+        <section id="galeria" class="section-content bg-white p-8 sm:p-12 rounded-2xl shadow-xl mb-12 hidden text-gray-800">
+            <h2 class="text-3xl font-bold color-acento-azul mb-6 text-center">Galería de Biorreactores</h2>
+            <p class="text-lg text-gray-700 leading-relaxed mb-8 text-center">
+                Descubre nuestro experimento y los elementos que poseen estos tipos de proyectos.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Se mantienen las referencias locales con fallback de imagen por si no cargan -->
+                <div class="bg-gray-100 p-4 rounded-xl shadow-md flex flex-col items-center">
+                    <img src="Proyect 2.jpg" alt="Ejemplo de Proyecto 1" class="rounded-lg shadow-lg mb-4 w-full h-48 object-cover" onerror="this.onerror=null; this.src='https://placehold.co/400x250/B88BFF/ffffff?text=Proyecto+1';">
+                    <p class="text-center text-gray-700 font-semibold">Ejemplo de Proyecto 1</p>
+                    <p class="text-sm text-gray-600">Prueba de Proyecto de Biorreactor 1.</p>
+                </div>
+                <div class="bg-gray-100 p-4 rounded-xl shadow-md flex flex-col items-center">
+                    <img src="Proyect 1.jpg" alt="Ejemplo de Proyecto 2" class="rounded-lg shadow-lg mb-4 w-full h-48 object-cover" onerror="this.onerror=null; this.src='https://placehold.co/400x250/00BFFF/ffffff?text=Proyecto+2';">
+                    <p class="text-center text-gray-700 font-semibold">Ejemplo de Proyecto 2</p>
+                    <p class="text-sm text-gray-600">Prueba de Proyecto de Biorreactor 2.</p>
+                </div>
+                <div class="bg-gray-100 p-4 rounded-xl shadow-md flex flex-col items-center">
+                    <img src="Proyect.jpg" alt="Ejemplo de Proyecto 3" class="rounded-lg shadow-lg mb-4 w-full h-48 object-cover" onerror="this.onerror=null; this.src='https://placehold.co/400x250/B88BFF/ffffff?text=Proyecto+3';">
+                    <p class="text-center text-gray-700 font-semibold">Ejemplo de Proyecto 3</p>
+                    <p class="text-sm text-gray-600">Prueba de Proyecto de Biorreactor 3.</p>
+                </div>
+                <div class="bg-gray-100 p-4 rounded-xl shadow-md flex flex-col items-center">
+                    <img src="Proyect 3.jpg" alt="Ejemplo de Proyecto 4" class="rounded-lg shadow-lg mb-4 w-full h-48 object-cover" onerror="this.onerror=null; this.src='https://placehold.co/400x250/00BFFF/ffffff?text=Proyecto+4';">
+                    <p class="text-center text-gray-700 font-semibold">Ejemplo de Proyecto 4</p>
+                    <p class="text-sm text-gray-600">Prueba de Proyecto de Biorreactor 4.</p>
+                </div>
+                <div class="bg-gray-100 p-4 rounded-xl shadow-md flex flex-col items-center">
+                    <img src="H.png" alt="Partes del Biorreactor" class="rounded-lg shadow-lg mb-4 w-full h-48 object-cover" onerror="this.onerror=null; this.src='https://placehold.co/400x250/B88BFF/ffffff?text=Partes+del+Biorreactor';">
+                    <p class="text-center text-gray-700 font-semibold">Partes del Biorreactor</p>
+                    <p class="text-sm text-gray-600">Diagrama o componentes clave.</p>
+                </div>
+                <div class="bg-gray-100 p-4 rounded-xl shadow-md flex flex-col items-center">
+                    <img src="Imagen de WhatsApp 2025-09-20 a las 17.55.26_c3a35ba7.jpg" alt="Primera Foto del Proyecto" class="rounded-lg shadow-lg mb-4 w-full h-48 object-cover" onerror="this.onerror=null; this.src='https://placehold.co/400x250/00BFFF/ffffff?text=Primera+Foto';">
+                    <p class="text-center text-gray-700 font-semibold">Primera Foto del Proyecto</p>
+                    <p class="text-sm text-gray-600">Registro inicial del equipo.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Sección de Conclusión o Reflexión -->
+        <section id="conclusion" class="section-content bg-gray-200 p-8 sm:p-12 rounded-2xl shadow-xl mb-12 hidden text-gray-800">
+            <h2 class="text-3xl font-bold color-acento-lila mb-6 text-center">Una Reflexión Final</h2>
+            <p class="text-lg text-gray-700 leading-relaxed">
+                En esencia, los biorreactores no son solo máquinas; son los catalizadores de un futuro biotecnológico. Permiten la manipulación de procesos biológicos a escala industrial, lo que ha transformado la medicina, la agricultura y la energía. Su continua evolución nos acercará a soluciones más sostenibles y eficientes para los desafíos globales. El trabajo en equipo de los cinco miembros fue fundamental para fusionar la investigación, el diseño y la implementación técnica de este proyecto.
+            </p>
+        </section>
+
+        <!-- 6. Sección de Recursos o Referencias (Con Asistente de Investigación IA) -->
+        <section id="recursos" class="section-content bg-white p-8 sm:p-12 rounded-2xl shadow-xl mb-12 hidden text-gray-800">
+            <h2 class="text-3xl font-bold color-acento-azul mb-6 text-center">Recursos, Referencias y Asistente IA</h2>
+            
+            <h3 class="text-2xl font-semibold text-gray-700 mb-4">Pregunta a nuestro ✨ Asistente de Investigación</h3>
+            <p class="text-gray-600 mb-4">
+                Usa el poder de la IA y Google Search para resolver cualquier duda sobre la biotecnología.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4 mb-8">
+                <input type="text" id="research-query" placeholder="Ej: ¿Qué es la ingeniería metabólica?" class="flex-grow p-3 border border-gray-300 rounded-lg focus:ring-[#B88BFF] focus:border-[#B88BFF]">
+                <button onclick="performResearch()" class="bg-[#B88BFF] text-white font-bold py-3 px-6 rounded-lg shadow-md hover:bg-purple-600 transition-colors flex-shrink-0">
+                    Buscar con ✨Gemini
+                </button>
+            </div>
+            
+            <!-- Contenedor para el resultado de la investigación IA -->
+            <div id="research-result" class="mb-10 min-h-[50px] flex items-center justify-center">
+                <!-- Aquí se mostrará la respuesta y las fuentes -->
+            </div>
+            
+            <h3 class="text-2xl font-semibold color-acento-azul mb-4 mt-8">Referencias Estándar</h3>
+            <ul class="list-disc list-inside space-y-2 text-lg text-gray-700">
+                <li><a href="https://es.wikipedia.org/wiki/Biorreactor" class="text-blue-600 hover:underline">Wikipedia - Biorreactor</a></li>
+                <li><a href="https://www.nature.com" class="text-blue-600 hover:underline">Revista Nature - Biotecnología</a></li>
+                <li><a href="https://www.bioprocessintl.com/" class="text-blue-600 hover:underline">BioProcess International</a></li>
+    
+            </ul>
+        </section>
+        
+    </main>
+
+    <!-- Modal de Mensajes (Reemplaza a alert()) -->
+    <div id="custom-modal" class="modal fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center p-4 z-50">
+        <div class="bg-white p-6 rounded-xl shadow-2xl max-w-sm w-full transform transition-transform scale-95">
+            <h3 id="modal-title" class="text-xl font-bold mb-3 color-acento-lila">Mensaje</h3>
+            <p id="modal-message" class="text-gray-700 mb-4"></p>
+            <button onclick="hideModal()" class="w-full bg-[#00BFFF] text-white font-bold py-2 rounded-lg hover:bg-blue-600">Cerrar</button>
+        </div>
+    </div>
+
+    <!-- 7. Pie de página (Footer) -->
+    <footer class="bg-gray-700 text-white p-6 rounded-t-2xl shadow-inner mt-10">
+        <div class="container mx-auto text-center text-sm space-y-1">
+            <p class="font-bold text-lg">Proyecto: Biorreactor - Ingeniería Biotecnológica</p>
+            <p>Alumnos: Mía Meoño, Angie Sagastume, Ian Cruz, Valery Donis, Nicole Manuel</p>
+            <p>Curso: Laboratorio I / Feria Científica</p>
+            <p>Año: 2025</p>
+        </div>
+    </footer>
+
+    <script>
+        // Declaración de variables globales y constantes
+        const apiKey = ""; 
+        const API_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=" + apiKey;
+        
+        // --- Utilidades para la interfaz ---
+
+        /** Muestra el modal personalizado (reemplaza a alert) */
+        function showModal(title, message) {
+            document.getElementById('modal-title').innerText = title;
+            document.getElementById('modal-message').innerText = message;
+            document.getElementById('custom-modal').classList.remove('hidden');
+            document.getElementById('custom-modal').classList.add('flex');
+        }
+
+        /** Oculta el modal personalizado */
+        function hideModal() {
+            document.getElementById('custom-modal').classList.add('hidden');
+            document.getElementById('custom-modal').classList.remove('flex');
+        }
+
+        // Funcionalidad para mostrar las secciones
+        function showSection(sectionId) {
+            const sections = document.querySelectorAll('.section-content');
+            sections.forEach(section => {
+                section.style.display = 'none';
+            });
+            
+            const selectedSection = document.getElementById(sectionId);
+            if (selectedSection) {
+                selectedSection.style.display = 'block';
+            }
+        }
+
+        // --- Lógica de la Tabla Interactiva (Parámetros) ---
+        let tableData = [];
+        const tableBody = document.getElementById('parameters-table-body');
+
+        function saveTableData() {
+            localStorage.setItem('biorreactorTableData', JSON.stringify(tableData));
+        }
+
+        function loadTableData() {
+            const savedData = localStorage.getItem('biorreactorTableData');
+            if (savedData) {
+                tableData = JSON.parse(savedData);
+            } else {
+                tableData = [
+                    { time: '0', temp: '25.0', humidity: '60' },
+                    { time: '6', temp: '26.5', humidity: '62' },
+                    { time: '12', temp: '27.1', humidity: '65' }
+                ];
+            }
+        }
+
+        function renderTable() {
+            tableBody.innerHTML = '';
+            tableData.forEach((row, index) => {
+                const newRow = document.createElement('tr');
+                newRow.classList.add('border-b', 'hover:bg-gray-100', 'transition-colors');
+                newRow.innerHTML = `
+                    <td class="py-3 px-4" contenteditable="true" onblur="updateCell(${index}, 'time', this.innerText)">${row.time}</td>
+                    <td class="py-3 px-4" contenteditable="true" onblur="updateCell(${index}, 'temp', this.innerText)">${row.temp}</td>
+                    <td class="py-3 px-4" contenteditable="true" onblur="updateCell(${index}, 'humidity', this.innerText)">${row.humidity}</td>
+                `;
+                tableBody.appendChild(newRow);
+            });
+        }
+
+        function addRow() {
+            const newTime = (tableData.length > 0) ? (parseFloat(tableData[tableData.length - 1].time) + 6).toString() : '0';
+            tableData.push({ time: newTime, temp: '', humidity: '' });
+            renderTable();
+            saveTableData();
+        }
+
+        function updateCell(rowIndex, key, value) {
+            if (tableData[rowIndex]) {
+                tableData[rowIndex][key] = value.trim();
+                saveTableData();
+            }
+        }
+
+        // --- Funcionalidad de la API de Gemini ---
+
+        /** * Llama a la API de Gemini con lógica de reintento.
+         * @param {string} userQuery - La consulta del usuario.
+         * @param {string} systemPrompt - Instrucción para guiar el comportamiento del modelo.
+         * @param {boolean} useGrounding - Si se debe usar Google Search (grounding).
+         * @returns {Promise<{text: string, sources: Array<{uri: string, title: string}>}>} Resultado de la IA.
+         */
+        async function callGeminiApi(userQuery, systemPrompt, useGrounding) {
+            const maxRetries = 3;
+            let lastError = null;
+
+            for (let i = 0; i < maxRetries; i++) {
+                try {
+                    const payload = {
+                        contents: [{ parts: [{ text: userQuery }] }],
+                        systemInstruction: { parts: [{ text: systemPrompt }] },
+                        tools: useGrounding ? [{ "google_search": {} }] : undefined,
+                    };
+
+                    const response = await fetch(API_URL, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!response.ok) {
+                        throw new Error(`Error HTTP: ${response.status}`);
+                    }
+
+                    const result = await response.json();
+                    const candidate = result.candidates?.[0];
+
+                    if (candidate && candidate.content?.parts?.[0]?.text) {
+                        const text = candidate.content.parts[0].text;
+                        let sources = [];
+                        const groundingMetadata = candidate.groundingMetadata;
+                        
+                        if (useGrounding && groundingMetadata && groundingMetadata.groundingAttributions) {
+                            sources = groundingMetadata.groundingAttributions
+                                .map(attribution => ({
+                                    uri: attribution.web?.uri,
+                                    title: attribution.web?.title,
+                                }))
+                                .filter(source => source.uri); 
+                        }
+                        
+                        return { text, sources };
+                    } else {
+                        throw new Error("Respuesta de la IA inválida o vacía.");
+                    }
+
+                } catch (error) {
+                    lastError = error;
+                    // Retardo exponencial: 1s, 2s, 4s
+                    if (i < maxRetries - 1) {
+                        await new Promise(resolve => setTimeout(resolve, Math.pow(2, i) * 1000));
+                    }
+                }
+            }
+            throw new Error(`Fallo después de ${maxRetries} intentos: ${lastError.message}`);
+        }
+
+        /** FEATURE 1: Analiza los datos de la tabla usando Gemini. */
+        async function analyzeData() {
+            // Asegurar que los datos de la tabla estén actualizados
+            loadTableData();
+
+            if (tableData.length < 2) {
+                showModal('Error', 'Necesitas al menos dos filas de datos para realizar un análisis de tendencia.');
+                return;
+            }
+
+            const dataText = tableData.map(row => 
+                `Tiempo: ${row.time}h, Temp: ${row.temp}°C, Humedad: ${row.humidity}%`
+            ).join(' | ');
+
+            const prompt = `Analiza los siguientes datos de un bioproceso y describe la tendencia observada en la temperatura y la humedad en relación con el tiempo. Proporciona una breve conclusión profesional. Datos: ${dataText}`;
+
+            const systemPrompt = "Actúa como un analista de bioprocesos senior. Proporciona un análisis conciso y profesional en español en un solo párrafo, enfocándote en las tendencias de la fermentación y su posible impacto en el crecimiento celular.";
+
+            const resultDiv = document.getElementById('analysis-result');
+            resultDiv.innerHTML = '<p class="text-center py-4 text-gray-500">Analizando datos con Gemini... 🧠</p>';
+            
+            try {
+                const result = await callGeminiApi(prompt, systemPrompt, false); // No grounding
+                resultDiv.innerHTML = `
+                    <div class="mt-4 p-4 bg-purple-100 rounded-xl border border-purple-300 shadow-inner">
+                        <p class="font-bold color-acento-lila text-lg">✨ Análisis de Tendencia (Gemini):</p>
+                        <p class="text-gray-700 mt-2 leading-relaxed">${result.text}</p>
+                    </div>
+                `;
+            } catch (error) {
+                showModal('Error en el Análisis', 'No se pudo conectar con el servicio de análisis de datos. Intenta de nuevo.');
+                resultDiv.innerHTML = '';
+            }
+        }
+
+        /** FEATURE 2: Realiza una búsqueda de información con Gemini y Google Search. */
+        async function performResearch() {
+            const queryInput = document.getElementById('research-query');
+            const query = queryInput.value.trim();
+
+            if (!query) {
+                showModal('Consulta Vacía', 'Por favor, ingresa una pregunta para iniciar la búsqueda.');
+                return;
+            }
+
+            const systemPrompt = "Actúa como un experto en biotecnología. Proporciona una respuesta clara, concisa y directa basada en la información más reciente que encuentres en la web. Responde en español.";
+
+            const resultDiv = document.getElementById('research-result');
+            resultDiv.innerHTML = '<p class="text-center py-4 text-gray-500">Buscando información con ✨Gemini y Google Search... 🌐</p>';
+            
+            try {
+                const result = await callGeminiApi(query, systemPrompt, true); // Use grounding (Google Search)
+                
+                let sourcesHtml = '';
+                if (result.sources && result.sources.length > 0) {
+                    sourcesHtml = '<h4 class="font-semibold mt-4 mb-2 text-gray-700">Fuentes Citadas:</h4><ul class="list-disc list-inside text-sm space-y-1">';
+                    // Limitar a 3 fuentes para no saturar
+                    result.sources.slice(0, 3).forEach(source => {
+                        sourcesHtml += `<li><a href="${source.uri}" target="_blank" class="text-blue-600 hover:underline transition-colors">${source.title || source.uri}</a></li>`;
+                    });
+                    sourcesHtml += '</ul>';
+                }
+
+                resultDiv.innerHTML = `
+                    <div class="mt-4 p-4 bg-blue-100 rounded-xl border border-blue-300 shadow-inner">
+                        <p class="font-bold text-blue-700 text-lg">Respuesta del Asistente:</p>
+                        <p class="text-gray-700 mt-2 leading-relaxed">${result.text}</p>
+                        ${sourcesHtml}
+                    </div>
+                `;
+            } catch (error) {
+                showModal('Error de Conexión', 'No se pudo obtener la respuesta del asistente. Intenta de nuevo.');
+                resultDiv.innerHTML = '';
+            }
+        }
+
+        // Inicializar la aplicación
+        document.addEventListener('DOMContentLoaded', () => {
+            showSection('inicio');
+            loadTableData();
+            renderTable();
+        });
+    </script>
+</body>
+</html>
